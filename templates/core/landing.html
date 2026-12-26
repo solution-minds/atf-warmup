@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% url 'accounts:signup' as signup_url %}
+<main class="mx-auto flex max-w-5xl flex-col gap-18">
+  <header class="grid items-center gap-10 md:grid-cols-2">
+    <div class="flex flex-col items-start gap-5">
+      <h1 class="text-4xl font-bold leading-tight md:text-5xl">Plan a day you feel good about</h1>
+      <p class="text-lg text-muted">Sort your tasks into morning, afternoon and evening, then take them one at a time.</p>
+      {% if signup_url %}<a href="{{ signup_url }}" class="inline-flex min-h-13 items-center rounded-2xl bg-sage px-7 font-bold text-white hover:bg-sage-dark">Sign up</a>{% endif %}
+    </div>
+    <div aria-label="App preview" class="flex flex-col gap-2.5 rounded-3xl bg-mint p-5">
+      <p class="text-xl font-bold">What would make today good?</p>
+        <div class="rounded-2xl bg-white px-3.5 py-3">
+          <span class="rounded-full bg-morning px-2.5 py-1 text-xs font-bold">Morning</span>
+          <p class="mt-2 font-semibold">Stretch and water</p>
+        </div>
+        <div class="rounded-2xl bg-white px-3.5 py-3">
+          <span class="rounded-full bg-afternoon px-2.5 py-1 text-xs font-bold">Afternoon</span>
+          <p class="mt-2 font-semibold">Reply to emails</p>
+        </div>
+        <div class="rounded-2xl bg-white px-3.5 py-3">
+          <span class="rounded-full bg-evening px-2.5 py-1 text-xs font-bold">Evening</span>
+          <p class="mt-2 font-semibold">Read 10 pages</p>
+        </div>
+    </div>
+  </header>
+  <section>
+    <h2 class="mb-5 text-3xl font-bold">Features</h2>
+    <div class="grid gap-4 md:grid-cols-3">
+        <div class="rounded-2xl bg-morning p-5">
+          <h3 class="mb-2 text-lg font-bold">Your day in three parts</h3>
+          <p>Morning, afternoon and evening keep the list calm.</p>
+        </div>
+        <div class="rounded-2xl bg-afternoon p-5">
+          <h3 class="mb-2 text-lg font-bold">Notes on any task</h3>
+          <p>Keep the details next to the thing you need to do.</p>
+        </div>
+        <div class="rounded-2xl bg-evening p-5">
+          <h3 class="mb-2 text-lg font-bold">Nothing slips by</h3>
+          <p>Unfinished tasks show up as overdue.</p>
+        </div>
+    </div>
+  </section>
+  <section>
+    <h2 class="mb-5 text-3xl font-bold">How it works</h2>
+    <div class="grid gap-4 md:grid-cols-3">
+        <div class="rounded-2xl bg-white p-5">
+          <h3 class="mb-2 text-lg font-bold">1. Add your tasks</h3>
+          <p>Pick a date, a part of the day and, if you like, a time.</p>
+        </div>
+        <div class="rounded-2xl bg-white p-5">
+          <h3 class="mb-2 text-lg font-bold">2. Work through the day</h3>
+          <p>Tick tasks off and watch your progress grow.</p>
+        </div>
+        <div class="rounded-2xl bg-white p-5">
+          <h3 class="mb-2 text-lg font-bold">3. Plan the next one</h3>
+          <p>Choose another date and line it up early.</p>
+        </div>
+    </div>
+  </section>
+  <section class="flex flex-col items-center gap-5 rounded-3xl bg-mint px-6 py-9 text-center">
+    <h2 class="text-3xl font-bold">Ready to plan today?</h2>
+    {% if signup_url %}<a href="{{ signup_url }}" class="inline-flex min-h-13 items-center rounded-2xl bg-sage px-7 font-bold text-white hover:bg-sage-dark">Sign up</a>{% endif %}
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,25 @@
+<section id="notes" class="flex flex-col gap-3 rounded-2xl bg-white p-5">
+  <h2 class="text-lg font-bold">Notes</h2>
+  {% for note in task.notes.all %}
+    <article class="rounded-xl bg-page px-3.5 py-3">
+      <p class="whitespace-pre-wrap break-words">{{ note.body }}</p>
+      <details class="mt-2">
+        <summary class="cursor-pointer py-2 text-sm font-bold text-sage">Edit</summary>
+        <form method="post" action="{% url 'tasks:note_update' note.pk %}" hx-post="{% url 'tasks:note_update' note.pk %}" hx-target="#notes" hx-swap="outerHTML" class="flex flex-col items-start gap-2">
+          {% csrf_token %}
+          <textarea name="body" rows="3" maxlength="5000" required aria-label="Edit note" class="w-full rounded-xl border border-line bg-white px-3.5 py-2.5">{{ note.body }}</textarea>
+          <button class="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-2xl bg-sage px-6 font-bold text-white hover:bg-sage-dark">Save note</button>
+        </form>
+      </details>
+      <form method="post" action="{% url 'tasks:note_delete' note.pk %}" hx-post="{% url 'tasks:note_delete' note.pk %}" hx-confirm="Delete this note?" hx-target="#notes" hx-swap="outerHTML">
+        {% csrf_token %}
+        <button class="cursor-pointer py-2 text-sm font-bold text-danger">Delete</button>
+      </form>
+    </article>
+  {% endfor %}
+  <form method="post" action="{% url 'tasks:note_create' task.pk %}" hx-post="{% url 'tasks:note_create' task.pk %}" hx-target="#notes" hx-swap="outerHTML" class="flex flex-col items-start gap-2">
+    {% csrf_token %}
+    <textarea name="body" rows="3" maxlength="5000" required aria-label="New note" placeholder="Write a note" class="w-full rounded-xl border border-line bg-white px-3.5 py-2.5"></textarea>
+    <button class="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-2xl bg-sage px-6 font-bold text-white hover:bg-sage-dark">Add note</button>
+  </form>
+</section>

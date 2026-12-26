@@ -1,0 +1,36 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="{% static 'css/output.css' %}">
+<script src="{% static 'accounts/show_password.js' %}" defer></script>
+</head>
+<body class="min-h-screen bg-[#F3F6F2] text-[#24332E] font-[Figtree,system-ui,sans-serif]">
+<main class="mx-auto flex min-h-screen w-full max-w-[440px] flex-col justify-center gap-[18px] px-5 py-8">
+  <div class="flex gap-1.5" aria-hidden="true">
+    <span class="h-2.5 w-10 rounded-full bg-[#FBEBD3]"></span>
+    <span class="h-2.5 w-10 rounded-full bg-[#DDEDF3]"></span>
+    <span class="h-2.5 w-10 rounded-full bg-[#E8E6F5]"></span>
+  </div>
+  <header>
+    <h1 class="text-[32px] font-bold leading-tight">{% if request.GET.logged_out %}You’re logged out{% else %}Welcome back{% endif %}</h1>
+    <p class="mt-2 text-[#5F6D68]">Log in to plan today.</p>
+  </header>
+  <form method="post" novalidate class="flex flex-col gap-3.5 rounded-[18px] bg-white p-5">
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+      <div role="alert" class="rounded-xl bg-[#FBEBD3] px-3.5 py-3 text-sm">{{ form.non_field_errors|join:" " }}</div>
+    {% endif %}
+    <input type="hidden" name="next" value="{{ next }}">
+    {% include "accounts/_field.html" with field=form.username %}
+    {% include "accounts/_field.html" with field=form.password %}
+    <button type="submit" class="min-h-12 cursor-pointer rounded-[14px] bg-[#3F7A63] px-5 font-bold text-white hover:bg-[#356853]">Log in</button>
+  </form>
+  <p class="text-center">New here? <a href="{% url 'accounts:signup' %}" class="font-bold text-[#3F7A63] underline-offset-4 hover:underline">Sign up</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Today{% endblock %}
+
+{% block content %}
+    <main class="mx-auto flex max-w-5xl flex-col gap-8 md:flex-row md:items-start">
+      <aside class="flex flex-col gap-4 md:w-80 md:shrink-0">
+        <header>
+          <p class="text-sm text-muted">{{ selected_date|date:"l, j F" }}</p>
+          <h1 class="mt-1.5 text-3xl font-bold leading-tight">What would make today good?</h1>
+        </header>
+        <form method="get" class="flex flex-col gap-1.5">
+          <label for="date" class="text-sm font-semibold">Show tasks for</label>
+          <input id="date" type="date" name="date" value="{{ selected_date|date:'Y-m-d' }}" onchange="this.form.submit()" class="min-h-12 rounded-xl border border-line bg-white px-3.5">
+        </form>
+        <a href="{% url 'tasks:task_create' %}?date={{ selected_date|date:'Y-m-d' }}" class="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-2xl bg-sage px-6 font-bold text-white hover:bg-sage-dark">Add a task</a>
+        {% if not is_today %}<a href="{% url 'tasks:task_list' %}" class="min-h-11 py-2 text-center font-bold text-sage">Back to today</a>{% endif %}
+      </aside>
+      {% include "tasks/partials/task_board.html" %}
+    </main>
+{% endblock %}

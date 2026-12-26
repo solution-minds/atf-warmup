@@ -15,3 +15,5 @@ wheels/
 # Uploaded and generated files (seeded profile photos, etc.)
 media/
 db.sqlite3
+
+tailwindcss/node_modules/

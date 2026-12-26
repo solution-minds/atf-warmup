@@ -39,7 +39,9 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     # local apps
+    'accounts',
     'core',
+    'tasks',
     # third party apps
 ]
 
@@ -102,6 +104,9 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+LOGIN_URL = "accounts:login"
+LOGIN_REDIRECT_URL = "/today/"
+LOGOUT_REDIRECT_URL = "accounts:login"
 
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/

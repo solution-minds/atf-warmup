@@ -1,0 +1,22 @@
+<div id="task-board" class="flex min-w-0 flex-1 flex-col gap-6">
+  <div class="rounded-2xl bg-mint px-4 py-3.5">
+    <p class="text-sm font-semibold">{{ completed_count }} of {{ total_count }} done</p>
+    <div class="mt-2.5 h-2 rounded-full bg-white"><div class="h-2 rounded-full bg-sage" style="width: {{ progress_percent }}%"></div></div>
+  </div>
+  {% if overdue_tasks %}
+    <section class="flex flex-col gap-2">
+      <h2 class="self-start rounded-full bg-overdue px-3 py-1 text-sm font-bold">Overdue</h2>
+      {% for task in overdue_tasks %}{% include "tasks/partials/task_row.html" %}{% endfor %}
+    </section>
+  {% endif %}
+  {% for group in day_part_groups %}
+    <section class="flex flex-col gap-2">
+      <h2 class="self-start rounded-full px-3 py-1 text-sm font-bold {{ group.tint_class }}">{{ group.name }}</h2>
+      {% for task in group.tasks %}
+        {% include "tasks/partials/task_row.html" %}
+      {% empty %}
+        <p class="px-3 text-sm text-muted">Nothing planned yet.</p>
+      {% endfor %}
+    </section>
+  {% endfor %}
+</div>

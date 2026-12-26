@@ -1,0 +1,11 @@
+<div class="flex items-center gap-2 rounded-2xl bg-white px-2.5 py-1.5">
+  <input type="checkbox" aria-label="Done: {{ task.title }}" {% if task.is_completed %}checked{% endif %}
+         hx-post="{% url 'tasks:task_toggle' task.pk %}?date={{ selected_date|date:'Y-m-d' }}" hx-target="#task-board" hx-swap="outerHTML"
+         class="m-3 size-5 shrink-0 cursor-pointer accent-sage">
+  <a href="{{ task.get_absolute_url }}" class="min-h-12 min-w-0 flex-1 py-1">
+    <span class="block break-words font-semibold {% if task.is_completed %}text-muted line-through{% endif %}">{{ task.title }}</span>
+    <span class="block text-xs text-muted">
+      {% if task.is_overdue %}Overdue from {{ task.scheduled_date|date:"j M" }}{% if task.start_time %}, {% endif %}{% endif %}{{ task.start_time|time:"H:i" }}
+    </span>
+  </a>
+</div>

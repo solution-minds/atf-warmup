@@ -1,6 +1,9 @@
 from django.urls import path
-from .views import homepage
+from . import views
+
+app_name = 'core'
 
 urlpatterns = [
-    path('', homepage, name='homepage'),
+    path("", views.landing, name="landing"),
+    path("privacy/", views.privacy_policy, name="privacy_policy"),
 ]

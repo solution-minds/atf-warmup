@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@source "../templates";
+@source "../templates/**/*.html";
+@source "../templates/**/**/*.html";
+
+@theme {
+  --font-sans: "Figtree", system-ui, sans-serif;
+  --color-page: #F3F6F2;
+  --color-ink: #24332E;
+  --color-muted: #5F6D68;
+  --color-line: #C9D6CE;
+  --color-sage: #3F7A63;
+  --color-sage-dark: #326250;
+  --color-mint: #E0EEE6;
+  --color-morning: #FBEBD3;
+  --color-afternoon: #DDEDF3;
+  --color-evening: #E8E6F5;
+  --color-overdue: #F8DFD8;
+  --color-danger: #A8432F;
+}

@@ -1,0 +1,52 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign up</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="{% static 'css/output.css' %}">
+<script src="{% static 'accounts/show_password.js' %}" defer></script>
+</head>
+<body class="min-h-screen bg-[#F3F6F2] text-[#24332E] font-[Figtree,system-ui,sans-serif]">
+
+<main class="mx-auto flex min-h-screen w-full max-w-[440px] flex-col justify-center gap-[18px] px-5 py-8">
+  <div class="flex gap-1.5" aria-hidden="true">
+    <span class="h-2.5 w-10 rounded-full bg-[#FBEBD3]"></span>
+    <span class="h-2.5 w-10 rounded-full bg-[#DDEDF3]"></span>
+    <span class="h-2.5 w-10 rounded-full bg-[#E8E6F5]"></span>
+  </div>
+  <header>
+    <h1 class="text-[32px] font-bold leading-tight">Make room for your day</h1>
+    <p class="mt-2 text-[#5F6D68]">Create an account to start planning.</p>
+  </header>
+  <form method="post" novalidate class="flex flex-col gap-3.5 rounded-[18px] bg-white p-5">
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+      <div role="alert" class="rounded-xl bg-[#FBEBD3] px-3.5 py-3 text-sm">{{ form.non_field_errors|join:" " }}</div>
+    {% endif %}
+    {% include "accounts/_field.html" with field=form.full_name %}
+    {% include "accounts/_field.html" with field=form.username %}
+    {% include "accounts/_field.html" with field=form.email %}
+    {% include "accounts/_field.html" with field=form.password1 %}
+    {% include "accounts/_field.html" with field=form.password2 %}
+    <div>
+      <div class="flex min-h-11 items-center gap-2.5">
+        <input type="checkbox" id="{{ form.accept_privacy_policy.id_for_label }}" name="accept_privacy_policy" required
+               {% if form.accept_privacy_policy.value %}checked{% endif %} class="size-[22px] shrink-0 accent-[#3F7A63]">
+        <p class="text-sm">
+          <label for="{{ form.accept_privacy_policy.id_for_label }}">I accept the</label>
+          <a href="{% url 'core:privacy_policy' %}" target="_blank" rel="noopener" class="font-bold text-[#3F7A63] underline-offset-4 hover:underline">privacy policy</a>
+        </p>
+      </div>
+      {% if form.accept_privacy_policy.errors %}
+        <p class="rounded-xl bg-[#FBEBD3] px-3.5 py-2 text-sm">{{ form.accept_privacy_policy.errors|join:" " }}</p>
+      {% endif %}
+    </div>
+    <button type="submit" class="min-h-12 cursor-pointer rounded-[14px] bg-[#3F7A63] px-5 font-bold text-white hover:bg-[#356853]">Create account</button>
+  </form>
+  <p class="text-center">Already have an account? <a href="{% url 'accounts:login' %}" class="font-bold text-[#3F7A63] underline-offset-4 hover:underline">Log in</a></p>
+</main>
+</body>
+</html>

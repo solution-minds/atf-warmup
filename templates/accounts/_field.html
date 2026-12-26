@@ -1,0 +1,17 @@
+<div class="flex flex-col gap-1.5">
+  <label for="{{ field.id_for_label }}" class="text-[13px] font-semibold">{{ field.label }}</label>
+  <div class="relative">
+    <input id="{{ field.id_for_label }}" name="{{ field.html_name }}" type="{{ field.field.widget.input_type }}"
+           {% if field.field.widget.input_type != "password" %}value="{{ field.value|default_if_none:'' }}"{% endif %}
+           autocomplete="{{ field.field.widget.attrs.autocomplete }}" required
+           {% if field.errors %}aria-invalid="true" aria-describedby="{{ field.id_for_label }}_error"{% endif %}
+           class="min-h-12 w-full rounded-xl border border-[#C9D6CE] bg-white py-3 pl-3.5 {% if field.field.widget.input_type == "password" %}pr-16{% else %}pr-3.5{% endif %} focus:outline-2 focus:outline-[#3F7A63]">
+    {% if field.field.widget.input_type == "password" %}
+      <button type="button" data-show-password="{{ field.id_for_label }}" aria-label="Show {{ field.label|lower }}" aria-pressed="false" hidden
+              class="absolute inset-y-0 right-0 min-w-14 cursor-pointer px-3 text-sm font-bold text-[#3F7A63]">Show</button>
+    {% endif %}
+  </div>
+  {% if field.errors %}
+    <p id="{{ field.id_for_label }}_error" class="rounded-xl bg-[#FBEBD3] px-3.5 py-2 text-sm">{{ field.errors|join:" " }}</p>
+  {% endif %}
+</div>

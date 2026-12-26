@@ -1,0 +1,8 @@
+<div id="completion" class="flex flex-wrap items-center gap-3">
+  <label class="flex min-h-11 cursor-pointer items-center gap-2.5 font-semibold">
+    <input type="checkbox" {% if task.is_completed %}checked{% endif %}
+           hx-post="{% url 'tasks:task_toggle' task.pk %}?source=detail" hx-target="#completion" hx-swap="outerHTML" class="size-5 accent-sage">
+    Done
+  </label>
+  {% if task.is_overdue %}<span class="rounded-full bg-overdue px-3 py-1 text-sm font-bold">Overdue</span>{% endif %}
+</div>
