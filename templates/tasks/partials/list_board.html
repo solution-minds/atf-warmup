@@ -1,0 +1,47 @@
+<div id="list-board" class="flex flex-col gap-8 md:flex-row md:items-start">
+{% include "tasks/partials/sidebar.html" %}
+<div class="flex min-w-0 flex-1 flex-col gap-4">
+  <h1 class="break-words text-3xl font-bold">{{ current_list.name }}</h1>
+  <p class="text-muted">{{ open_count }} open</p>
+  <form method="post" action="{% url 'tasks:list_rename' current_list.pk %}" class="flex gap-2">
+    {% csrf_token %}
+    <input name="name" required maxlength="60" value="{{ current_list.name }}" aria-label="List name" class="min-h-12 min-w-0 rounded-xl border border-line bg-white px-3.5 flex-1">
+    <button class="cursor-pointer px-3 font-bold text-sage">Rename</button>
+  </form>
+  {% if not current_list.is_inbox %}
+    <form method="post" action="{% url 'tasks:list_delete' current_list.pk %}" onsubmit="return confirm('Delete this list and every item in it?')">
+      {% csrf_token %}<button class="cursor-pointer py-2 font-bold text-danger">Delete list</button>
+    </form>
+  {% endif %}
+  <nav aria-label="Filter" class="flex gap-2">
+    <a href="?show=all" class="rounded-full px-4 py-2 font-semibold {% if show == 'all' %}bg-sage text-white{% else %}bg-white{% endif %}">All</a>
+    <a href="?show=open" class="rounded-full px-4 py-2 font-semibold {% if show == 'open' %}bg-sage text-white{% else %}bg-white{% endif %}">Open</a>
+    <a href="?show=done" class="rounded-full px-4 py-2 font-semibold {% if show == 'done' %}bg-sage text-white{% else %}bg-white{% endif %}">Done</a>
+  </nav>
+  <form method="post" action="{% url 'tasks:item_add' current_list.pk %}" class="flex gap-2">
+    {% csrf_token %}
+    <input name="title" required maxlength="200" placeholder="Add an item" aria-label="New item" class="min-h-12 min-w-0 rounded-xl border border-line bg-white px-3.5 flex-1">
+    <button class="cursor-pointer rounded-2xl bg-sage px-5 min-h-12 font-bold text-white hover:bg-sage-dark">Add</button>
+  </form>
+  <ul class="flex flex-col gap-2" {% if show == 'all' %}data-reorder-url="{% url 'tasks:list_reorder' current_list.pk %}"{% endif %}>
+    {% for task in tasks %}
+      <li {% if not task.is_completed %}data-task="{{ task.pk }}"{% endif %} class="flex items-center gap-2 rounded-2xl bg-white px-2.5 py-1.5">
+        {% if show == 'all' and not task.is_completed %}<span class="drag-handle cursor-grab touch-none px-2 text-muted" aria-hidden="true">⠿</span>{% endif %}
+        <input type="checkbox" aria-label="Done: {{ task.title }}" {% if task.is_completed %}checked{% endif %} hx-post="{% url 'tasks:task_toggle' task.pk %}?source=list&show={{ show }}" hx-target="#list-board" hx-swap="outerHTML" class="m-3 size-5 shrink-0 accent-sage">
+        <a href="{{ task.get_absolute_url }}" class="min-w-0 flex-1 py-1">
+          <span class="block break-words font-semibold {% if task.is_completed %}text-muted line-through{% endif %}">{{ task.title }}</span>
+          {% if task.scheduled_date %}<span class="text-xs {% if task.is_overdue %}rounded-full bg-overdue px-2 font-bold{% else %}text-muted{% endif %}">{% if task.is_overdue %}Overdue · {% else %}Due {% endif %}{{ task.scheduled_date|date:"j M" }}</span>{% endif %}
+        </a>
+        <form method="post" action="{% url 'tasks:task_delete' task.pk %}" onsubmit="return confirm('Delete this item and its notes?')">
+          {% csrf_token %}<button aria-label="Delete {{ task.title }}" class="cursor-pointer p-3 text-danger">✕</button>
+        </form>
+      </li>
+    {% empty %}<li class="px-3 text-muted">Nothing here.</li>{% endfor %}
+  </ul>
+  {% if has_completed %}
+    <form method="post" action="{% url 'tasks:clear_completed' current_list.pk %}" onsubmit="return confirm('Delete all completed items in this list?')">
+      {% csrf_token %}<button class="cursor-pointer py-2 font-bold text-danger">Clear completed</button>
+    </form>
+  {% endif %}
+</div>
+</div>

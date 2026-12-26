@@ -10,7 +10,7 @@ class ModelTests(TaskTestCase):
     def test_defaults(self):
         task = Task.objects.create(owner=self.owner, title="Read")
         self.assertEqual(task.scheduled_date, self.today)
-        self.assertEqual(task.day_part, Task.DayPart.MORNING)
+        self.assertEqual(task.day_part, "anytime")
         self.assertIsNone(task.start_time)
         self.assertFalse(task.is_completed)
         self.assertEqual(str(task), "Read")
@@ -35,20 +35,20 @@ class ModelTests(TaskTestCase):
 
 
 class FormTests(TaskTestCase):
-    valid_data = {"title": "Read", "scheduled_date": "2026-12-25", "day_part": "evening", "start_time": ""}
+    valid_data = {"title": "Read", "scheduled_date": "2026-12-25", "duration_minutes": "30", "start_time": ""}
 
     def test_start_time_is_optional(self):
-        self.assertTrue(TaskForm(self.valid_data).is_valid())
+        self.assertTrue(TaskForm(self.valid_data, user=self.owner).is_valid())
 
     def test_invalid_values_are_rejected(self):
-        invalid_values = {"title": "   ", "scheduled_date": "2026-02-31", "day_part": "night", "start_time": "25:00"}
+        invalid_values = {"title": "   ", "scheduled_date": "2026-02-31", "duration_minutes": "7", "start_time": "25:00"}
         for field_name, value in invalid_values.items():
             with self.subTest(field=field_name):
-                task_form = TaskForm({**self.valid_data, field_name: value})
+                task_form = TaskForm({**self.valid_data, field_name: value}, user=self.owner)
                 self.assertFalse(task_form.is_valid())
                 self.assertIn(field_name, task_form.errors)
 
     def test_length_limits(self):
-        self.assertFalse(TaskForm({**self.valid_data, "title": "a" * 201}).is_valid())
+        self.assertFalse(TaskForm({**self.valid_data, "title": "a" * 201}, user=self.owner).is_valid())
         self.assertFalse(NoteForm({"body": "a" * 5001}).is_valid())
         self.assertFalse(NoteForm({"body": "  "}).is_valid())

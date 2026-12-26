@@ -1,58 +1,49 @@
 # atf-warmup
-ATF Team Warmup – Collaborative To-Do List Web Application.
 
-## Running the app locally
+A to-do list web app for planning your day.
 
-### Prerequisites
+## What was built
 
-- [uv](https://docs.astral.sh/uv/getting-started/installation/)
-- Git
+- Sign up, log in and log out. Each user sees only their own data.
+- Lists: create, rename and delete, with a default Inbox.
+- Items: add, edit, delete, mark done or not done, and add notes.
+- Optional due date, start time and duration, with overdue highlighting.
+- Today view grouped into Morning, Afternoon, Evening and Anytime.
+- Weekday bar and date picker.
+- Drag to reorder, All/Open/Done filter, clear completed and open counts.
 
-You don't need to create a virtual environment yourself, because uv handles that.
+## Stack
 
-### Setup
+- **Backend:** Python 3.13, Django 6.1
+- **Frontend:** Django templates, htmx, Tailwind CSS 4, SortableJS
+- **Database:** SQLite
+- **Tooling:** uv
+- **Hosting:** not deployed yet; runs locally
 
-1. Clone the repository and go into the project folder:
+## Run locally
 
-   ```bash
-   git clone <repository-url>
-   cd <project-folder>
-   ```
-
-2. Install the dependencies:
-
-   ```bash
-   uv sync
-   ```
-
-3. Apply the database migrations:
-
-   ```bash
-   uv run python manage.py migrate
-   ```
-
-4. Start the development server:
-
-   ```bash
-   uv run python manage.py runserver
-   ```
-
-5. Open http://127.0.0.1:8000/ in your browser.
-
-### Admin access (optional)
-
-To use the Django admin at http://127.0.0.1:8000/admin/, create a superuser:
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/) and Git.
 
 ```bash
-uv run python manage.py createsuperuser
+git clone https://github.com/solution-minds/atf-warmup.git
+cd atf-warmup
+uv sync
+uv run python manage.py migrate
+uv run python manage.py runserver
 ```
 
-### Common tasks
+Open http://127.0.0.1:8000/.
 
-| Task | Command |
-| --- | --- |
-| Add a dependency | `uv add <package>` |
-| Create migrations after changing models | `uv run python manage.py makemigrations` |
-| Run tests | `uv run python manage.py test` |
+Run the tests:
 
-After pulling new changes, run `uv sync` and `uv run python manage.py migrate` again.
+```bash
+uv run python manage.py test tasks core accounts.tests
+```
+
+To change styles (needs Node.js):
+
+```bash
+cd tailwindcss
+npm ci
+npm run build
+```

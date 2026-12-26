@@ -6,6 +6,13 @@ app_name = "tasks"
 
 urlpatterns = [
     path("today/", views.task_list, name="task_list"),
+    path("lists/new/", views.list_create, name="list_create"),
+    path("lists/<int:list_id>/", views.list_detail, name="list_detail"),
+    path("lists/<int:list_id>/rename/", views.list_rename, name="list_rename"),
+    path("lists/<int:list_id>/delete/", views.list_delete, name="list_delete"),
+    path("lists/<int:list_id>/add/", views.item_add, name="item_add"),
+    path("lists/<int:list_id>/clear/", views.clear_completed, name="clear_completed"),
+    path("lists/<int:list_id>/reorder/", views.list_reorder, name="list_reorder"),
     path("tasks/new/", views.task_create, name="task_create"),
     path("tasks/<int:task_id>/", views.task_detail, name="task_detail"),
     path("tasks/<int:task_id>/toggle/", views.task_toggle, name="task_toggle"),

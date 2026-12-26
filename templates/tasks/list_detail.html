@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}{{ current_list.name }}{% endblock %}
+
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js" defer></script>
+<script>
+  function setUpDragging() {
+    const items = document.querySelector("[data-reorder-url]");
+    if (!items || Sortable.get(items)) return;
+    Sortable.create(items, {
+      handle: ".drag-handle", draggable: "[data-task]", animation: 150, forceFallback: true,
+      onEnd: () => htmx.ajax("POST", items.dataset.reorderUrl, {
+        source: items, swap: "none",
+        values: { task: [...items.querySelectorAll("[data-task]")].map(item => item.dataset.task) },
+      }),
+    });
+  }
+  document.addEventListener("DOMContentLoaded", setUpDragging);
+  document.addEventListener("htmx:load", setUpDragging);
+</script>
+{% endblock %}
+
+{% block content %}
+<main class="mx-auto max-w-5xl">{% include "tasks/partials/list_board.html" %}</main>
+{% endblock %}

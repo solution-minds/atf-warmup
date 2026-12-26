@@ -1,0 +1,11 @@
+<aside class="flex flex-col gap-2 md:w-60 md:shrink-0">
+  <a href="{% url 'tasks:task_list' %}" class="flex justify-between rounded-2xl px-4 py-3 font-semibold {% if not current_list %}bg-mint{% else %}bg-white{% endif %}"><span>Today</span><span>{{ today_count }}</span></a>
+  {% for list in task_lists %}
+    <a href="{% url 'tasks:list_detail' list.pk %}" class="flex justify-between gap-2 rounded-2xl px-4 py-3 font-semibold {% if list.pk == current_list.pk %}bg-mint{% else %}bg-white{% endif %}"><span class="min-w-0 break-words">{{ list.name }}</span><span aria-label="open items">{{ list.open_count }}</span></a>
+  {% endfor %}
+  <form method="post" action="{% url 'tasks:list_create' %}" class="flex gap-2">
+    {% csrf_token %}
+    <input name="name" required maxlength="60" placeholder="New list" aria-label="New list name" class="min-h-12 min-w-0 rounded-xl border border-line bg-white px-3.5 flex-1">
+    <button class="cursor-pointer rounded-2xl bg-sage px-5 min-h-12 font-bold text-white hover:bg-sage-dark">Add</button>
+  </form>
+</aside>

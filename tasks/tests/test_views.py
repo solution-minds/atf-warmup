@@ -10,15 +10,15 @@ class TaskListTests(TaskTestCase):
     url = reverse("tasks:task_list")
 
     def test_shows_only_own_tasks_for_today_in_their_groups(self):
-        morning_task = self.make_task("Stretch")
-        evening_task = self.make_task("Journal", day_part="evening")
+        morning_task = self.make_task("Stretch", start_time="08:00")
+        evening_task = self.make_task("Journal", start_time="19:00")
         self.make_task("Future", scheduled_date=self.tomorrow)
         self.make_task("Private", owner=self.stranger)
         response = self.client.get(self.url)
         self.assertTemplateUsed(response, "tasks/task_list.html")
         groups = response.context["day_part_groups"]
-        self.assertEqual([group["name"] for group in groups], ["Morning", "Afternoon", "Evening"])
-        self.assertEqual([group["tasks"] for group in groups], [[morning_task], [], [evening_task]])
+        self.assertEqual([group["name"] for group in groups], ["Morning", "Afternoon", "Evening", "Anytime"])
+        self.assertEqual([group["tasks"] for group in groups], [[morning_task], [], [evening_task], []])
         self.assertNotContains(response, "Private")
         self.assertNotContains(response, "Future")
 
@@ -51,7 +51,7 @@ class TaskListTests(TaskTestCase):
 
 class TaskPageTests(TaskTestCase):
     def form_data(self, **changes):
-        return {"title": "Read", "scheduled_date": self.today.isoformat(), "day_part": "morning", "start_time": "", **changes}
+        return {"title": "Read", "scheduled_date": self.today.isoformat(), "start_time": "", **changes}
 
     def test_new_task_form_uses_selected_date(self):
         response = self.client.get(reverse("tasks:task_create"), {"date": self.tomorrow.isoformat()})

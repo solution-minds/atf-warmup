@@ -5,7 +5,7 @@
   <a href="{{ task.get_absolute_url }}" class="min-h-12 min-w-0 flex-1 py-1">
     <span class="block break-words font-semibold {% if task.is_completed %}text-muted line-through{% endif %}">{{ task.title }}</span>
     <span class="block text-xs text-muted">
-      {% if task.is_overdue %}Overdue from {{ task.scheduled_date|date:"j M" }}{% if task.start_time %}, {% endif %}{% endif %}{{ task.start_time|time:"H:i" }}
+      {% if task.is_overdue %}Overdue from {{ task.scheduled_date|date:"j M" }}{% if task.start_time %}, {% endif %}{% endif %}{{ task.start_time|time:"H:i" }}{% if task.duration_minutes %} · {{ task.get_duration_minutes_display }}{% endif %} · {{ task.task_list.name }}
     </span>
   </a>
 </div>

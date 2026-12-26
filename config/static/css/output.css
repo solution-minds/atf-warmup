@@ -304,8 +304,14 @@
   .shrink-0 {
     flex-shrink: 0;
   }
+  .cursor-grab {
+    cursor: grab;
+  }
   .cursor-pointer {
     cursor: pointer;
+  }
+  .touch-none {
+    touch-action: none;
   }
   .flex-col {
     flex-direction: column;
@@ -431,8 +437,14 @@
   .bg-white {
     background-color: var(--color-white);
   }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
   .p-5 {
     padding: calc(var(--spacing) * 5);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
   }
   .px-2\.5 {
     padding-inline: calc(var(--spacing) * 2.5);
@@ -610,8 +622,8 @@
     outline-color: #3F7A63;
   }
   @media (width >= 48rem) {
-    .md\:w-80 {
-      width: calc(var(--spacing) * 80);
+    .md\:w-60 {
+      width: calc(var(--spacing) * 60);
     }
     .md\:shrink-0 {
       flex-shrink: 0;
