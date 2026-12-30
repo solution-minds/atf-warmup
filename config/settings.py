@@ -147,3 +147,8 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+STATIC_ROOT = BASE_DIR / "staticfiles"
+WHITENOISE = "whitenoise.middleware.WhiteNoiseMiddleware"
+if WHITENOISE not in MIDDLEWARE:
+    MIDDLEWARE.insert(1, WHITENOISE)
