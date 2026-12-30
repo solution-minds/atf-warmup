@@ -26,6 +26,11 @@ SECRET_KEY = 'django-insecure-$a=gkf(g5qu=3u(mdf67-@wu5p_ez+*etqv##4yyb$om19ib2$
 DEBUG = True
 
 ALLOWED_HOSTS = []
+import os
+
+RENDER_HOST = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
+if RENDER_HOST:
+        ALLOWED_HOSTS = [*ALLOWED_HOSTS, RENDER_HOST]
 
 
 # Application definition
