@@ -20,12 +20,19 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-$a=gkf(g5qu=3u(mdf67-@wu5p_ez+*etqv##4yyb$om19ib2$'
+import os
+SECRET_KEY = os.environ["SECRET_KEY"] if "RENDER" in os.environ else "local-dev-only"
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+import os
+DEBUG = "RENDER" not in os.environ
 
 ALLOWED_HOSTS = []
+import os
+
+RENDER_HOST = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
+if RENDER_HOST:
+        ALLOWED_HOSTS = [*ALLOWED_HOSTS, RENDER_HOST]
 
 
 # Application definition
@@ -142,3 +149,8 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+STATIC_ROOT = BASE_DIR / "staticfiles"
+WHITENOISE = "whitenoise.middleware.WhiteNoiseMiddleware"
+if WHITENOISE not in MIDDLEWARE:
+    MIDDLEWARE.insert(1, WHITENOISE)
